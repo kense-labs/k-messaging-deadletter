@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_deadletter_core;
 import std;
 
 fn hash_msg(s: const u8[:]) -> u64 {

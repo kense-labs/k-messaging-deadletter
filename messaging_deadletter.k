@@ -1,6 +1,6 @@
 namespace messaging_deadletter;
 import std;
-import .internal.core;
+import .internal.messaging_deadletter_core;
 
 struct DlqStore {
     archived:  i64 = 0,
@@ -47,6 +47,6 @@ fn dead_letter(
         return DlqResult { ok: false, rc: 3, routed_to_dlq: false, archived_count: dlq.archived };
     }
     dlq.archived += 1;
-    dlq.last_hash = core::hash_msg(msg_id);
+    dlq.last_hash = messaging_deadletter_core::hash_msg(msg_id);
     return DlqResult { ok: true, rc: 0, routed_to_dlq: true, archived_count: dlq.archived };
 }
