@@ -1,6 +1,6 @@
 # k-messaging-deadletter
 
-K0574 · 失败消息归档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0574 · 失败消息归档 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 失败消息死信归档路由器：当重试次数达上限或标记为毒丸消息时归档至 DLQ，保留原因与原消息 ID 并限制 DLQ 容量。
 
@@ -11,7 +11,7 @@ K0574 · 失败消息归档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_deadletter;`：
 
 ```sh
-k add kense-labs/k-messaging-deadletter --version "^0.1.0"
+k add kense-labs/k-messaging-deadletter --version "^0.1.1"
 k lock
 k audit
 ```
