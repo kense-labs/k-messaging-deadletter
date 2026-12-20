@@ -1,0 +1,8 @@
+{
+  "scope": "失败消息死信归档路由器：当重试次数达上限或标记为毒丸消息时归档至 DLQ，保留原因与原消息 ID 并限制 DLQ 容量。",
+  "domain": "尝试次数与最大重试阈值、毒丸标志、归档原因及 DLQ 满容边界组合。",
+  "mutant": [
+    "attempts >= max_retries || poison_pill",
+    "attempts > max_retries || poison_pill"
+  ]
+}
