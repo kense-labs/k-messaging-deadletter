@@ -20,5 +20,12 @@ fn main() {
 
     // 03: isolated replay
     assert(dlq2.archived == 0);
+    // diagnostic coverage
+    assert(messaging_deadletter::deadletter_diagnostic(0) == "ok");
+    assert(messaging_deadletter::deadletter_diagnostic(1) == "missing_message_id_or_reason");
+    assert(messaging_deadletter::deadletter_diagnostic(2) == "message_still_eligible_for_retry");
+    assert(messaging_deadletter::deadletter_diagnostic(3) == "deadletter_queue_full");
+    assert(messaging_deadletter::deadletter_diagnostic(99) == "unknown_deadletter_error");
+    assert(messaging_deadletter::deadletter_diagnostic(-1) == "unknown_deadletter_error");
     print("E2E OK");
 }
