@@ -15,12 +15,12 @@ struct DlqResult {
     archived_count: i64  = 0,
 }
 
-fn new_dlq(capacity: i64) -> DlqStore {
+inline fn new_dlq(capacity: i64) -> DlqStore {
     var cap = if capacity < 1 { 1 } else { capacity };
     return DlqStore { archived: 0, capacity: cap, last_hash: 0 };
 }
 
-fn deadletter_diagnostic(rc: i64) -> const u8[:] {
+inline fn deadletter_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_message_id_or_reason"; }
     if rc == 2 { return "message_still_eligible_for_retry"; }
@@ -28,7 +28,7 @@ fn deadletter_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_deadletter_error";
 }
 
-fn dead_letter(
+inline fn dead_letter(
     dlq:         DlqStore&,
     msg_id:      const u8[:],
     reason:      const u8[:],
